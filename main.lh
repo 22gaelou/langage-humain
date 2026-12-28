@@ -1,0 +1,14 @@
+Cours(
+  titre: 'Mon premier cours',
+  niveau: 'CP1',
+  role: 'Découvrir le langage humain.',
+  sections: [
+    Calcul(
+      nom: 'mon_calcul',
+      initial: 100,
+      extrait_A: 25,
+      extrait_B: 15,
+      renfort: 10,
+    ), // Calcul
+  ],
+); // Cours

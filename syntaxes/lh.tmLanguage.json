@@ -1,0 +1,93 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vscode/main/extensions/json-language-features/server/json-language-features-schema.json",
+  "name": "Langage Humain",
+  "scopeName": "source.lh",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#classes"
+    },
+    {
+      "include": "#properties"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#keywords"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.lh",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.lh",
+          "begin": "'",
+          "end": "(?<!\\\\)'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.lh",
+              "match": "\\\\'"
+            }
+          ]
+        }
+      ]
+    },
+    "classes": {
+      "patterns": [
+        {
+          "name": "entity.name.type.class.lh",
+          "match": "\\b(Cursus|Bloc|Definition|Calcul|Verification|Si|Repeter|RegistrePosition|Addition|Soustraction|Multiplication|DivisionEuclidienne|NombreDecimal|Fraction|RegleDeTrois|Pourcentage|ConversionLongueur|ConversionMasse|ConversionCapacite|Duree|Rectangle|Carre|Cercle|PaveDroit|Cube|Theme|Lecon|Section)(?=\\s*\\()"
+        }
+      ]
+    },
+    "properties": {
+      "patterns": [
+        {
+          "name": "variable.other.property.lh",
+          "match": "\\b(id|titre|niveau|matiere|version|blocs|themes|contenu|nom|expression|regle|message_ok|message_erreur|condition|alors|sinon|nombre|faire|milliards|millions|milliers|centaines|dizaines|unites|a|b|total|retire|facteur|repetitions|dividende|diviseur|entier|dixiemes|centiemes|milliemes|numerateur|denominateur|reference_a|valeur_a|cible_b|montant|taux_pourcent|valeur_metres|valeur_grammes|valeur_litres|heures|minutes|secondes|longueur|largeur|cote|rayon|pi|hauteur|lecons|numero|situation|sections|points)(?=\\s*:)"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.lh",
+          "match": "(?<![A-Za-z0-9_])-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?![A-Za-z0-9_])"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.lh",
+          "match": "[()\\[\\]{},:;=+*/~%<>!&|]"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.lh",
+          "match": "\\b(importer|definir)\\b"
+        }
+      ]
+    }
+  }
+}

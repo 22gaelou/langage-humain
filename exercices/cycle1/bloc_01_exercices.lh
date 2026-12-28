@@ -1,0 +1,36 @@
+importer 'stdlib/cycle1_primaire.lh';
+
+// Exercice 1 — Division euclidienne
+definir Exercice_01() {
+  id: 'exo_01',
+  titre: 'Partager une quantité',
+  consigne: 'Calculer le quotient entier et le reste de 1425 divisé par 80.',
+  dividende: 1425,
+  diviseur: 80,
+  quotient_attendu: 17,
+  reste_attendu: 65,
+} // Exercice_01
+ 
+// Exercice 2 — Valeur de position
+definir Exercice_02() {
+  id: 'exo_02',
+  titre: 'Lire un grand nombre',
+  consigne: 'Calculer la valeur du registre de position proposé.',
+  millions: 2,
+  milliers: 450,
+  centaines: 8,
+  dizaines: 4,
+  unites: 5,
+  valeur_attendue: 2450845,
+} // Exercice_02
+
+// Exercice 3 — Pourcentage
+definir Exercice_03() {
+  id: 'exo_03',
+  titre: 'Calculer une réduction',
+  consigne: 'Calculer 20 % de 25000 puis déterminer le reste.',
+  montant: 25000,
+  taux_pourcent: 20,
+  part_attendue: 5000,
+  reste_attendu: 20000,
+} // Exercice_03

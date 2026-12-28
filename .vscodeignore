@@ -1,0 +1,7 @@
+.vscode/**
+src/**
+node_modules/**
+tsconfig.json
+*.lh
+exemples/**
+sp_cification_guide_d_impl_mentation_langage_humain_lh.md

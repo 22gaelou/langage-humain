@@ -1,0 +1,57 @@
+// Bibliothèque universelle du noyau Langage Humain v4.
+
+definir Cursus(
+  id,
+  titre,
+  niveau,
+  matiere,
+  blocs,
+) {
+  valeur: 0,
+} // Cursus
+
+definir Bloc(
+  id,
+  titre,
+  niveau,
+  matiere,
+  contenu,
+) {
+  valeur: 0,
+} // Bloc
+
+definir Definition(
+  nom,
+  expression,
+) {
+  valeur: 0,
+} // Definition
+
+definir Calcul(
+  nom,
+) {
+  valeur: 0,
+} // Calcul
+
+definir Verification(
+  regle,
+  message_ok,
+  message_erreur,
+) {
+  valeur: 0,
+} // Verification
+
+definir Si(
+  condition,
+  alors,
+  sinon,
+) {
+  valeur: 0,
+} // Si
+
+definir Repeter(
+  nombre,
+  faire,
+) {
+  valeur: 0,
+} // Repeter

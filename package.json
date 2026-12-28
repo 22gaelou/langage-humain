@@ -1,0 +1,112 @@
+{
+  "name": "langage-humain",
+  "displayName": "Langage Humain (.lh)",
+  "description": "Langage DSL .lh avec coloration syntaxique, diagnostics et exécution des blocs Calcul.",
+  "version": "4.0.4",
+  "publisher": "mon-ide-science",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test dist/test/*.test.js"
+  },
+  "activationEvents": [
+    "onLanguage:langage-humain"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "langage-humain",
+        "aliases": [
+          "Langage Humain",
+          "lh"
+        ],
+        "extensions": [
+          ".lh"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "langage-humain",
+        "scopeName": "source.lh",
+        "path": "./syntaxes/lh.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "langageHumain.executer",
+        "title": "Langage Humain: Exécuter"
+      }
+    ],
+    "configurationDefaults": {
+      "workbench.colorCustomizations": {
+        "editor.background": "#050505",
+        "editorGroup.border": "#262626",
+        "editorIndentGuide.background1": "#3a3a3a",
+        "editorIndentGuide.activeBackground1": "#3a3a3a",
+        "editorCursor.foreground": "#64b5f6",
+        "panel.background": "#0a0a0a",
+        "panel.border": "#262626",
+        "sideBar.background": "#0a0a0a",
+        "sideBar.border": "#262626",
+        "activityBar.background": "#0a0a0a",
+        "statusBar.background": "#0a0a0a",
+        "titleBar.activeBackground": "#0a0a0a"
+      },
+      "editor.tokenColorCustomizations": {
+        "textMateRules": [
+          {
+            "scope": "entity.name.type.class.lh",
+            "settings": {
+              "foreground": "#ffd54f"
+            }
+          },
+          {
+            "scope": "string.quoted.single.lh",
+            "settings": {
+              "foreground": "#9ccc9c"
+            }
+          },
+          {
+            "scope": "constant.numeric.lh",
+            "settings": {
+              "foreground": "#f4a261"
+            }
+          },
+          {
+            "scope": "variable.other.property.lh",
+            "settings": {
+              "foreground": "#e6e6e6"
+            }
+          },
+          {
+            "scope": "punctuation.lh",
+            "settings": {
+              "foreground": "#b388ff"
+            }
+          },
+          {
+            "scope": "comment.line.double-slash.lh",
+            "settings": {
+              "foreground": "#6e7681"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.9.3"
+  }
+}

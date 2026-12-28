@@ -1,0 +1,12 @@
+importer 'stdlib/cycle1_primaire.lh';
+
+Bloc(
+    id: '',
+    matiere: '',
+    contenu: [
+        Definition(
+            nom : '',
+            expression: ''
+        )
+    ],
+)

@@ -1,0 +1,160 @@
+// =========================================================================
+// BIBLIOTHÈQUE STANDARD .LH — CYCLE 1 : PRIMAIRE (CP1 — CM2) [v4.0]
+// =========================================================================
+// Rôle   : Outils exécutables réutilisables du Cycle 1 (numération,
+//          opérations, décimaux, fractions, proportionnalité, mesures,
+//          géométrie et résolution).
+// Usage  : importer 'stdlib/cycle1_primaire.lh';
+// Norme  : Langage Humain (.lh) v4.0 — Noyau + Bibliothèques par cycle.
+
+// =========================================================================
+// OUTILS EXÉCUTABLES RÉUTILISABLES (definir)
+// =========================================================================
+
+// --- Thème 1 : Activités numériques ---
+
+definir RegistrePosition(
+  milliards: 0,
+  millions: 0,
+  milliers: 0,
+  centaines: 0,
+  dizaines: 0,
+  unites: 0,
+) {
+  valeur: (milliards * 1000000000) + (millions * 1000000) + (milliers * 1000) + (centaines * 100) + (dizaines * 10) + unites,
+} // RegistrePosition
+
+definir Addition(a, b) {
+  somme: a + b,
+} // Addition
+
+definir Soustraction(total, retire) {
+  reste: total - retire,
+} // Soustraction
+
+definir Multiplication(facteur, repetitions) {
+  produit: facteur * repetitions,
+} // Multiplication
+
+definir DivisionEuclidienne(dividende, diviseur) {
+  quotient: dividende ~/ diviseur,
+  reste: dividende % diviseur,
+  valide: dividende == (diviseur * quotient) + reste,
+} // DivisionEuclidienne
+
+definir NombreDecimal(
+  entier: 0,
+  dixiemes: 0,
+  centiemes: 0,
+  milliemes: 0,
+) {
+  valeur: entier + (dixiemes / 10) + (centiemes / 100) + (milliemes / 1000),
+} // NombreDecimal
+
+definir Fraction(
+  numerateur: 1,
+  denominateur: 1,
+) {
+  valeur_decimale: numerateur / denominateur,
+  est_superieure_a_1: numerateur > denominateur,
+} // Fraction
+
+definir RegleDeTrois(
+  reference_a,
+  valeur_a,
+  cible_b,
+) {
+  valeur_unitaire: valeur_a / reference_a,
+  resultat_b: (valeur_a / reference_a) * cible_b,
+} // RegleDeTrois
+
+definir Pourcentage(
+  montant,
+  taux_pourcent,
+) {
+  part: (montant * taux_pourcent) / 100,
+  reste: montant - part,
+} // Pourcentage
+
+// --- Thème 2 : Grandeurs et mesures ---
+
+definir ConversionLongueur(
+  valeur_metres: 0,
+) {
+  mm: valeur_metres * 1000,
+  cm: valeur_metres * 100,
+  dm: valeur_metres * 10,
+  m: valeur_metres,
+  dam: valeur_metres / 10,
+  hm: valeur_metres / 100,
+  km: valeur_metres / 1000,
+} // ConversionLongueur
+
+definir ConversionMasse(
+  valeur_grammes: 0,
+) {
+  mg: valeur_grammes * 1000,
+  g: valeur_grammes,
+  kg: valeur_grammes / 1000,
+  q: valeur_grammes / 100000,
+  t: valeur_grammes / 1000000,
+} // ConversionMasse
+
+definir ConversionCapacite(
+  valeur_litres: 0,
+) {
+  ml: valeur_litres * 1000,
+  cl: valeur_litres * 100,
+  dl: valeur_litres * 10,
+  L: valeur_litres,
+  hl: valeur_litres / 100,
+} // ConversionCapacite
+
+definir Duree(
+  heures: 0,
+  minutes: 0,
+  secondes: 0,
+) {
+  total_secondes: (heures * 3600) + (minutes * 60) + secondes,
+  total_minutes: (heures * 60) + minutes + (secondes / 60),
+} // Duree
+
+// --- Thème 3 : Espace et géométrie ---
+
+definir Rectangle(
+  longueur,
+  largeur,
+) {
+  perimetre: 2 * (longueur + largeur),
+  aire: longueur * largeur,
+} // Rectangle
+
+definir Carre(cote) {
+  perimetre: 4 * cote,
+  aire: cote * cote,
+} // Carre
+
+definir Cercle(
+  rayon,
+  pi: 3.14159,
+) {
+  diametre: 2 * rayon,
+  perimetre: 2 * pi * rayon,
+  aire: pi * rayon * rayon,
+} // Cercle
+
+definir PaveDroit(
+  longueur,
+  largeur,
+  hauteur,
+) {
+  volume_dm3: longueur * largeur * hauteur,
+  capacite_litres: volume_dm3, // 1 dm^3 <-> 1 L
+} // PaveDroit
+
+definir Cube(arete) {
+  volume_dm3: arete * arete * arete,
+  capacite_litres: volume_dm3,
+} // Cube
+
+// =========================================================================

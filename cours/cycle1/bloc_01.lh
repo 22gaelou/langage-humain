@@ -1,0 +1,315 @@
+// Contenu pédagogique du Bloc 1 — Cycle 1 (CP1 — CM2).
+// Les outils calculatoires proviennent de la bibliothèque standard.
+importer 'stdlib/cycle1_primaire.lh';
+
+definir Theme(id, titre, lecons) {
+  valeur: 0,
+} // Theme
+
+definir Lecon(numero, titre, situation, sections) {
+  valeur: 0,
+} // Lecon
+
+definir Section(titre, points) {
+  valeur: 0,
+} // Section
+
+Cursus(
+  id: 'cycle_1_primaire',
+  titre: 'Mathématiques — Cycle 1 (CP1 — CM2)',
+  version: '4.0',
+  themes: [
+
+    // ---------------------------------------------------------------------
+    // THÈME 1 : ACTIVITÉS NUMÉRIQUES
+    // ---------------------------------------------------------------------
+    Theme(
+      id: 'theme_1',
+      titre: 'Thème 1 : Activités numériques',
+      lecons: [
+        Lecon(
+          numero: 1,
+          titre: 'Numération et grands nombres',
+          situation: 'Lecture de recensements, budgets familiaux ou distances imposant de structurer et comparer de grands nombres.',
+          sections: [
+            Section(
+              titre: 'I. Système décimal de position',
+              points: [
+                '1. Classes et rangs : unités, dizaines, centaines, milliers, millions, milliards ; valeur de position d\'un chiffre.',
+                '2. Écritures et décompositions : écriture en chiffres et en lettres (règles d\'accord), décomposition additive et multiplicative.',
+                '3. Ordre et cadrage : comparaison, rangement croissant/décroissant, encadrement, arrondi et valeur approchée.',
+              ],
+            ), // Section
+            RegistrePosition(
+              millions: 2,
+              milliers: 450,
+              centaines: 8,
+              dizaines: 4,
+              unites: 5,
+            ), // RegistrePosition (modifiable)
+          ],
+        ), // Lecon 1
+
+        Lecon(
+          numero: 2,
+          titre: 'Les 4 opérations et techniques opératoires',
+          situation: 'Calcul de dépenses, de restes, de commandes répétées et de partages équitables.',
+          sections: [
+            Section(
+              titre: 'I. Sens et propriétés des opérations',
+              points: [
+                '1. Addition et soustraction : réunir, avancer, retrancher, calculer un écart ; contrôle par l\'ordre de grandeur.',
+                '2. Multiplication : addition réitérée, commutativité, associativité, distributivité simple.',
+                '3. Division : partage équitable et groupements ; division euclidienne (a = bq + r avec r < b) et division décimale.',
+              ],
+            ), // Section
+            Section(
+              titre: 'II. Calcul mental, posé et instrumenté',
+              points: [
+                '1. Techniques opératoires posées : retenues, multiplicateurs à plusieurs chiffres, zéro intercalaire, virgule au quotient.',
+                '2. Stratégies de calcul : tables, compléments, calcul réfléchi, estimation et vérification.',
+              ],
+            ), // Section
+            DivisionEuclidienne(
+              dividende: 1425,
+              diviseur: 80,
+            ), // DivisionEuclidienne (modifiable)
+          ],
+        ), // Lecon 2
+
+        Lecon(
+          numero: 3,
+          titre: 'Nombres décimaux',
+          situation: 'Prix au kilogramme, mesures de précision et chronométrages nécessitant des subdivisions de l\'unité.',
+          sections: [
+            Section(
+              titre: 'I. Construction et écriture',
+              points: [
+                '1. Partie entière et partie décimale : dixièmes, centièmes, millièmes ; zéros inutiles.',
+                '2. Repérage et comparaison : demi-droite graduée, intercalation, encadrement, arrondi.',
+              ],
+            ), // Section
+            Section(
+              titre: 'II. Calcul sur les décimaux',
+              points: [
+                '1. Addition, soustraction et multiplication : alignement des virgules, placement de la virgule au produit.',
+                '2. Division par 10, 100, 1000 et division décimale : déplacement de la virgule et quotient approché.',
+              ],
+            ), // Section
+            NombreDecimal(
+              entier: 12,
+              dixiemes: 7,
+              centiemes: 5,
+              milliemes: 0,
+            ), // NombreDecimal (modifiable)
+          ],
+        ), // Lecon 3
+
+        Lecon(
+          numero: 4,
+          titre: 'Fractions',
+          situation: 'Partage de tablettes, de recettes ou de bandes unités en parts égales.',
+          sections: [
+            Section(
+              titre: 'I. Notion et écritures fractionnaires',
+              points: [
+                '1. Vocabulaire et représentation : numérateur, dénominateur, fractions usuelles (1/2, 1/4, 3/4, 1/10).',
+                '2. Équivalence et simplification : fractions égales, fraction d\'une quantité, lien avec l\'écriture décimale.',
+              ],
+            ), // Section
+            Section(
+              titre: 'II. Premières opérations',
+              points: [
+                '1. Comparaison : même dénominateur, comparaison à 1.',
+                '2. Addition et soustraction simples : cas de même dénominateur (et extensions guidées au cycle 3).',
+              ],
+            ), // Section
+            Fraction(
+              numerateur: 3,
+              denominateur: 4,
+            ), // Fraction (modifiable)
+          ],
+        ), // Lecon 4
+
+        Lecon(
+          numero: 5,
+          titre: 'Proportionnalité et organisation de données',
+          situation: 'Recettes adaptées au nombre de convives, plans à l\'échelle, remises en magasin et trajets réguliers.',
+          sections: [
+            Section(
+              titre: 'I. Reconnaître et traiter la proportionnalité',
+              points: [
+                '1. Tableaux et propriétés : linéarité additive/multiplicative, passage à l\'unité (règle de trois).',
+                '2. Applications usuelles : pourcentages simples, échelles, vitesse moyenne (notions introductives).',
+              ],
+            ), // Section
+            Section(
+              titre: 'II. Lecture et représentation de données',
+              points: [
+                '1. Tableaux à double entrée : tri, prélèvement et croisement d\'informations.',
+                '2. Graphiques : diagrammes en bâtons et courbes simples.',
+              ],
+            ), // Section
+            RegleDeTrois(
+              reference_a: 4,
+              valeur_a: 600,
+              cible_b: 6,
+            ), // RegleDeTrois (modifiable)
+            Pourcentage(
+              montant: 25000,
+              taux_pourcent: 20,
+            ), // Pourcentage (modifiable)
+          ],
+        ), // Lecon 5
+      ],
+    ), // Theme 1
+
+    // ---------------------------------------------------------------------
+    // THÈME 2 : GRANDEURS ET MESURES
+    // ---------------------------------------------------------------------
+    Theme(
+      id: 'theme_2',
+      titre: 'Thème 2 : Grandeurs et mesures',
+      lecons: [
+        Lecon(
+          numero: 6,
+          titre: 'Longueurs, masses, capacités et durées',
+          situation: 'Mesurer une salle, peser des sacs de vivres, doser un liquide et calculer un temps de parcours.',
+          sections: [
+            Section(
+              titre: 'I. Unités légales et conversions',
+              points: [
+                '1. Longueurs : du millimètre au kilomètre (mm, cm, dm, m, dam, hm, km).',
+                '2. Masses : du milligramme à la tonne (mg, g, kg, q, t).',
+                '3. Capacités : millilitre, centilitre, décilitre, litre, hectolitre.',
+              ],
+            ), // Section
+            Section(
+              titre: 'II. Calculs sur les grandeurs et durées',
+              points: [
+                '1. Opérations avec conversions : addition/soustraction de mesures exprimées dans des unités différentes.',
+                '2. Durées : conversions (s, min, h, j), calcul d\'une durée, d\'un instant de début ou de fin.',
+              ],
+            ), // Section
+            ConversionLongueur(valeur_metres: 1500),
+            ConversionMasse(valeur_grammes: 2500),
+            ConversionCapacite(valeur_litres: 5),
+            Duree(heures: 1, minutes: 30, secondes: 0),
+          ],
+        ), // Lecon 6
+      ],
+    ), // Theme 2
+
+    // ---------------------------------------------------------------------
+    // THÈME 3 : ESPACE ET GÉOMÉTRIE
+    // ---------------------------------------------------------------------
+    Theme(
+      id: 'theme_3',
+      titre: 'Thème 3 : Espace et géométrie',
+      lecons: [
+        Lecon(
+          numero: 7,
+          titre: 'Repérage, droites et angles',
+          situation: 'Tracer un plan de classe, vérifier l\'équerrage d\'un meuble ou lire une orientation.',
+          sections: [
+            Section(
+              titre: 'I. Éléments de base',
+              points: [
+                '1. Points, segments, demi-droites et droites : alignement, milieu, longueur, notation.',
+                '2. Positions relatives : droites sécantes, perpendiculaires, parallèles ; propriétés élémentaires.',
+              ],
+            ), // Section
+            Section(
+              titre: 'II. Angles',
+              points: [
+                '1. Nature des angles : droit, aigu, obtus, plat.',
+                '2. Construction et comparaison : gabarit, équerre, rapporteur (initiation).',
+              ],
+            ), // Section
+          ],
+        ), // Lecon 7
+
+        Lecon(
+          numero: 8,
+          titre: 'Figures planes, périmètres et aires',
+          situation: 'Clôturer un terrain, carreler une pièce ou reproduire un motif géométrique.',
+          sections: [
+            Section(
+              titre: 'I. Figures usuelles et symétrie',
+              points: [
+                '1. Polygones : triangles (quelconque, isocèle, équilatéral, rectangle), quadrilatères (carré, rectangle, losange, parallélogramme).',
+                '2. Cercle et symétrie axiale : centre, rayon, diamètre ; reconnaissance et tracé du symétrique.',
+              ],
+            ), // Section
+            Section(
+              titre: 'II. Périmètres et aires',
+              points: [
+                '1. Périmètre : contour d\'une figure, formules usuelles (carré, rectangle, cercle).',
+                '2. Aire : distinction surface/contour, unités d\'aire (cm^2, dm^2, m^2, mesures agraires au cycle 3), formules de base.',
+              ],
+            ), // Section
+            Rectangle(longueur: 12, largeur: 8),
+            Carre(cote: 6),
+            Cercle(rayon: 5),
+          ],
+        ), // Lecon 8
+
+        Lecon(
+          numero: 9,
+          titre: 'Solides et volumes',
+          situation: 'Identifier des emballages, déplier un patron ou estimer le remplissage d\'un réservoir.',
+          sections: [
+            Section(
+              titre: 'I. Description et représentation',
+              points: [
+                '1. Solides droits : cube, pavé droit, prisme, cylindre (faces, arêtes, sommets).',
+                '2. Patrons et constructions : reconnaissance et assemblage.',
+              ],
+            ), // Section
+            Section(
+              titre: 'II. Volume (initiation)',
+              points: [
+                '1. Mesure par pavage : comptage en unités cubes.',
+                '2. Formule de référence : volume du pavé droit et du cube, lien avec les capacités (dm^3 <-> L).',
+              ],
+            ), // Section
+            PaveDroit(longueur: 5, largeur: 3, hauteur: 4),
+            Cube(arete: 3),
+          ],
+        ), // Lecon 9
+      ],
+    ), // Theme 3
+
+    // ---------------------------------------------------------------------
+    // THÈME 4 : RÉSOLUTION DE PROBLÈMES ET MÉTHODOLOGIE
+    // ---------------------------------------------------------------------
+    Theme(
+      id: 'theme_4',
+      titre: 'Thème 4 : Résolution de problèmes et méthodologie',
+      lecons: [
+        Lecon(
+          numero: 10,
+          titre: 'Démarche de résolution de problèmes',
+          situation: 'Problèmes ouverts, énoncés avec données inutiles ou manquantes, problèmes à étapes multiples.',
+          sections: [
+            Section(
+              titre: 'I. Analyse et modélisation',
+              points: [
+                '1. Compréhension : reformulation, schématisation, identification des données utiles.',
+                '2. Choix de la stratégie : opérations, proportionnalité, essais-erreurs.',
+              ],
+            ), // Section
+            Section(
+              titre: 'II. Rédaction et validation',
+              points: [
+                '1. Calcul et unité : enchaînement clair des étapes.',
+                '2. Cohérence du résultat : phrase réponse et contrôle de vraisemblance.',
+              ],
+            ), // Section
+          ],
+        ), // Lecon 10
+      ],
+    ), // Theme 4
+
+  ],
+); // Cursus

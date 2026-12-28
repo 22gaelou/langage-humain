@@ -1,0 +1,19 @@
+importer 'stdlib/cycle1_primaire.lh';
+
+Bloc(
+  id: 'bloc_01',
+  titre: 'Numération & Les 4 Opérations Fondamentales',
+  niveau: 'CP1 — CM2',
+  contenu: [
+    RegistrePosition(
+      centaines: 8,
+      dizaines: 45,
+      unites: 12,
+    ), // RegistrePosition
+
+    DivisionEuclidienne(
+      dividende: 1425,
+      diviseur: 80,
+    ), // DivisionEuclidienne
+  ],
+); // Bloc

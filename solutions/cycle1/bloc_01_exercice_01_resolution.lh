@@ -1,0 +1,21 @@
+importer 'exercices/cycle1/bloc_01_exercices.lh';
+
+Bloc(
+  id: 'resolution_exo_01',
+  titre: 'Résolution de l’exercice 01',
+  niveau: 'CP1 — CM2',
+  contenu: [
+    Exercice_01(),
+
+    DivisionEuclidienne(
+      dividende: 125,
+      diviseur: 80,
+    ), // DivisionEuclidienne
+
+    Verification(
+      regle: quotient == quotient_attendu && reste == reste_attendu,
+      message_ok: 'Exercice 01 résolu correctement',
+      message_erreur: 'La résolution de l’exercice 01 est incorrecte',
+    ), // Verification
+  ],
+); // Bloc

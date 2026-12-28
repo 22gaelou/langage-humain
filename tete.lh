@@ -1,0 +1,36 @@
+
+
+Bloc(
+  id: 'tete',
+  titre: 'Tête — Exemple Langage Humain v3',
+  niveau: 'CP1 — Doctorat',
+  matiere: 'Mathématiques',
+  contenu: [
+    
+    Definition(
+      nom: 'RegistrePosition',
+      expression: 'RegistrePosition(milliers, centaines, dizaines, unites)',
+    ), // Definition
+
+    Definition(
+      nom: 'Addition',
+      expression: 'Addition(a, b)',
+    ), // Definition
+
+    Definition(
+      nom: 'Soustraction',
+      expression: 'Soustraction(total, retire)',
+    ), // Definition
+
+    Definition(
+      nom: 'Multiplication',
+      expression: 'Multiplication(facteur, repetitions)',
+    ), // Definition
+
+    Definition(
+      nom: 'DivisionEuclidienne',
+      expression: 'DivisionEuclidienne(dividende, diviseur)',
+    ), // Definition
+  ],
+); // Bloc
+
