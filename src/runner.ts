@@ -146,7 +146,11 @@ function evaluateValue(
   value: AstValue,
   environment: Map<string, RuntimeValue>,
 ): RuntimeValue {
-  if (typeof value === "number" || typeof value === "string") {
+  if (
+    typeof value === "number" ||
+    typeof value === "string" ||
+    typeof value === "boolean"
+  ) {
     return typeof value === "string" ? interpolate(value, environment) : value;
   }
   if (value.kind === "identifier") {

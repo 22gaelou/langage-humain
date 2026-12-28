@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildIllustrationHtml } from "../illustration.js";
+import {
+  buildIllustrationHtml,
+  validateIllustrationAnswer,
+} from "../illustration.js";
 
 test("génère un tableau HTML réutilisable", () => {
   const html = buildIllustrationHtml([
@@ -48,4 +51,57 @@ test("génère un lanceur avec plusieurs types d'illustrations", () => {
   assert.match(html, /Droite/);
   assert.match(html, /data-illustration="1"/);
   assert.match(html, /nonce="testnonce"/);
+});
+
+test("valide une réponse interactive depuis le panneau HTML", () => {
+  const result = {
+    nom: "Illustration",
+    variables: {
+      type: "question",
+      titre: "Division",
+      consigne: "Entrez le quotient et le reste.",
+      champs: ["quotient", "reste"],
+      reponses_attendues: [17, 65],
+      message_ok: "Exercice réussi.",
+      message_erreur: "Ce résultat ne convient pas.",
+    },
+  };
+
+  assert.deepEqual(
+    validateIllustrationAnswer(result, {
+      quotient: "17",
+      reste: "65",
+    }),
+    {
+      ok: true,
+      message: "Exercice réussi.",
+    },
+  );
+  assert.equal(
+    validateIllustrationAnswer(result, {
+      quotient: "16",
+      reste: "65",
+    }).ok,
+    false,
+  );
+});
+
+test("génère un formulaire de question interactif", () => {
+  const html = buildIllustrationHtml([
+    {
+      nom: "Illustration",
+      variables: {
+        type: "question",
+        titre: "Division",
+        consigne: "Entrez vos réponses.",
+        champs: ["quotient", "reste"],
+        reponses_attendues: [17, 65],
+      },
+    },
+  ], "testnonce");
+
+  assert.match(html, /class="question-form"/);
+  assert.match(html, /name="quotient"/);
+  assert.match(html, /name="reste"/);
+  assert.match(html, /vscode\.postMessage/);
 });

@@ -1,4 +1,5 @@
 importer 'exercices/cycle1/bloc_01_exercices.lh';
+importer 'stdlib/illustrations.lh';
 
 Bloc(
   id: 'resolution_exo_01',
@@ -15,6 +16,17 @@ Bloc(
     Afficher(
       texte: 'Quotient = $quotient, reste = $reste',
     ), // Afficher
+
+    Illustration(
+      type: 'question',
+      titre: 'Exercice 01 — Division euclidienne',
+      consigne: 'Entrez le quotient entier et le reste.',
+      interactive: true,
+      champs: ['quotient', 'reste'],
+      reponses_attendues: [17, 65],
+      message_ok: 'Exercice 01 réussi.',
+      message_erreur: 'Ce résultat ne convient pas encore.',
+    ), // Illustration
 
     Verification(
       regle: quotient == quotient_attendu && reste == reste_attendu,

@@ -3,6 +3,11 @@ export interface IllustrationResult {
   variables: Record<string, unknown>;
 }
 
+export interface IllustrationAnswer {
+  ok: boolean;
+  message: string;
+}
+
 function escapeHtml(value: unknown): string {
   return String(value)
     .replace(/&/g, "&amp;")
@@ -141,6 +146,33 @@ function renderCercle(result: IllustrationResult): string {
     </div>`;
 }
 
+function renderQuestion(result: IllustrationResult): string {
+    const titre = escapeHtml(result.variables["titre"] ?? "Question");
+    const consigne = escapeHtml(
+      result.variables["consigne"] ?? "Entrez votre réponse.",
+    );
+    const champs = requireArray(result.variables["champs"], "champs");
+    const inputs = champs
+      .map((champ, index) => {
+        const name = escapeHtml(champ);
+        return `
+          <label for="answer-${index}">
+            ${name}
+            <input id="answer-${index}" name="${name}" autocomplete="off" required>
+          </label>`;
+      })
+      .join("");
+
+    return `
+      <h2>${titre}</h2>
+      <p>${consigne}</p>
+      <form class="question-form">
+        ${inputs}
+        <button type="submit">Vérifier</button>
+      </form>
+      <p class="feedback" aria-live="polite"></p>`;
+}
+
 function renderIllustration(result: IllustrationResult): string {
   const type = String(result.variables["type"] ?? "");
   switch (type) {
@@ -154,9 +186,55 @@ function renderIllustration(result: IllustrationResult): string {
       return renderRectangle(result);
     case "cercle":
       return renderCercle(result);
+    case "question":
+      return renderQuestion(result);
     default:
       throw new Error(`Type d'illustration non pris en charge '${type}'.`);
   }
+
+}
+
+export function validateIllustrationAnswer(
+  result: IllustrationResult,
+  answers: Record<string, string>,
+): IllustrationAnswer {
+  const champs = requireArray(result.variables["champs"], "champs");
+  const attendues = requireArray(
+    result.variables["reponses_attendues"],
+    "reponses_attendues",
+  );
+  if (champs.length !== attendues.length) {
+    throw new Error(
+      "Illustration 'champs' et 'reponses_attendues' doivent avoir la même longueur.",
+    );
+  }
+
+  const ok = champs.every((champ, index) => {
+    const answer = answers[String(champ)]?.trim() ?? "";
+    const expected = attendues[index];
+    if (typeof expected === "number") {
+      return Number(answer) === expected;
+    }
+    return answer === String(expected ?? "").trim();
+  });
+
+  if (ok) {
+    return {
+      ok: true,
+      message: String(
+        result.variables["message_ok"] ?? "Réponse correcte.",
+      ),
+    };
+  }
+
+  const message = String(
+    result.variables["message_erreur"] ??
+      "Réponse incorrecte. Continuez jusqu'à trouver la bonne réponse.",
+  );
+  return {
+    ok: false,
+    message: `${message} Continuez jusqu'à trouver la bonne réponse.`,
+  };
 }
 
 export function buildIllustrationHtml(
@@ -185,11 +263,40 @@ export function buildIllustrationHtml(
   const scriptNonce = nonce ? ` nonce="${nonce}"` : "";
   const script = `
     <script${scriptNonce}>
+      const vscode = acquireVsCodeApi();
       const selector = document.getElementById('illustration-selector');
       selector.addEventListener('change', () => {
         document.querySelectorAll('[data-illustration]').forEach((section) => {
           section.hidden = section.dataset.illustration !== selector.value;
         });
+      });
+      document.querySelectorAll('.question-form').forEach((form) => {
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const answers = {};
+          new FormData(form).forEach((value, key) => {
+            answers[key] = String(value);
+          });
+          vscode.postMessage({
+            type: 'answer',
+            illustrationIndex: form.closest('[data-illustration]').dataset.illustration,
+            answers,
+          });
+        });
+      });
+      window.addEventListener('message', (event) => {
+        const message = event.data;
+        if (message.type !== 'feedback') {
+          return;
+        }
+        const section = document.querySelector(
+          '[data-illustration="' + message.illustrationIndex + '"]'
+        );
+        const feedback = section?.querySelector('.feedback');
+        if (feedback) {
+          feedback.textContent = message.message;
+          feedback.className = 'feedback ' + (message.ok ? 'success' : 'error');
+        }
       });
     </script>`;
 
@@ -226,6 +333,11 @@ export function buildIllustrationHtml(
     .circle { width:180px; height:180px; border:3px solid #64b5f6; border-radius:50%;
       display:grid; place-items:center; position:relative; background:#0a0a0a; }
     .radius-line { position:absolute; left:50%; top:50%; width:50%; border-top:2px solid #ffd54f; }
+    .question-form { display:grid; gap:14px; max-width:420px; }
+    .question-form label { display:grid; gap:6px; color:#b388ff; }
+    input { background:#0a0a0a; color:#e6e6e6; border:1px solid #262626; padding:10px; }
+    button { background:#64b5f6; color:#050505; border:0; padding:10px 16px; font-weight:bold; cursor:pointer; }
+    .feedback.success { color:#9ccc9c; } .feedback.error { color:#ff6b6b; }
   </style>
 </head>
 <body>

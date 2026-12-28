@@ -80,6 +80,7 @@ test("bloque une variable non définie", () => {
 test("charge la bibliothèque Cycle 1 complète depuis l'exemple", () => {
   const example = readFileSync("exemples/bloc_01_numeration.lh", "utf8");
   const cycle1 = readFileSync("stdlib/cycle1_primaire.lh", "utf8");
+  const illustrations = readFileSync("stdlib/illustrations.lh", "utf8");
 
   const report = executeDocument(
     example,
@@ -158,6 +159,7 @@ test("charge un exercice importé depuis un autre fichier", () => {
     "utf8",
   );
   const cycle1 = readFileSync("stdlib/cycle1_primaire.lh", "utf8");
+  const illustrations = readFileSync("stdlib/illustrations.lh", "utf8");
   const resolution = readFileSync(
     "solutions/cycle1/bloc_01_exercice_01_resolution.lh",
     "utf8",
@@ -169,17 +171,22 @@ test("charge un exercice importé depuis un autre fichier", () => {
     if (path === "stdlib/cycle1_primaire.lh") {
       return cycle1;
     }
+    if (path === "stdlib/illustrations.lh") {
+      return illustrations;
+    }
     return undefined;
   };
 
   const report = executeDocument(resolution, resolver);
 
-  assert.equal(report.customResults.length, 2);
+  assert.equal(report.customResults.length, 3);
   assert.equal(report.customResults[0]?.nom, "Exercice_01");
   assert.equal(report.customResults[1]?.nom, "DivisionEuclidienne");
   assert.equal(report.customResults[1]?.variables["quotient"], 1);
   assert.equal(report.customResults[1]?.variables["reste"], 45);
   assert.equal(report.verifications[0]?.ok, false);
+  assert.equal(report.customResults[2]?.nom, "Illustration");
+  assert.equal(report.customResults[2]?.variables["type"], "question");
 });
 
 test("affiche une valeur et une chaîne interpolée", () => {
@@ -209,7 +216,7 @@ test("affiche une valeur et une chaîne interpolée", () => {
 });
 
 test("charge le cours Bloc 1 séparé de la bibliothèque", () => {
-  const course = readFileSync("cours/cycle1/bloc_01.lh", "utf8");
+  const course = readFileSync("cours/cycle1/bloc_01_cours.lh", "utf8");
   const cycle1 = readFileSync("stdlib/cycle1_primaire.lh", "utf8");
   const illustrations = readFileSync("stdlib/illustrations.lh", "utf8");
   const parameters = readFileSync(

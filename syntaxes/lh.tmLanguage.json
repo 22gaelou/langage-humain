@@ -61,7 +61,7 @@
       "patterns": [
         {
           "name": "variable.other.property.lh",
-          "match": "\\b(id|titre|niveau|matiere|version|blocs|themes|contenu|nom|expression|valeur|texte|regle|message_ok|message_erreur|condition|alors|sinon|nombre|faire|milliards|millions|milliers|centaines|dizaines|unites|a|b|total|retire|facteur|repetitions|dividende|diviseur|entier|dixiemes|centiemes|milliemes|numerateur|denominateur|reference_a|valeur_a|cible_b|montant|taux_pourcent|valeur_metres|valeur_grammes|valeur_litres|heures|minutes|secondes|longueur|largeur|cote|rayon|pi|hauteur|lecons|numero|situation|sections|points)(?=\\s*:)"
+          "match": "\\b(id|titre|niveau|matiere|version|blocs|themes|contenu|nom|expression|valeur|texte|regle|message_ok|message_erreur|condition|alors|sinon|nombre|faire|interactive|consigne|champs|reponses_attendues|indice|milliards|millions|milliers|centaines|dizaines|unites|a|b|total|retire|facteur|repetitions|dividende|diviseur|entier|dixiemes|centiemes|milliemes|numerateur|denominateur|reference_a|valeur_a|cible_b|montant|taux_pourcent|valeur_metres|valeur_grammes|valeur_litres|heures|minutes|secondes|longueur|largeur|cote|rayon|pi|hauteur|lecons|numero|situation|sections|points)(?=\\s*:)"
         }
       ]
     },

@@ -3,6 +3,7 @@ import { VALID_CLASSES } from "./lexer.js";
 export type AstValue =
   | number
   | string
+  | boolean
   | AstIdentifier
   | AstInterpolation
   | AstExpression
@@ -602,6 +603,12 @@ class Parser {
       return token.value;
     }
     if (token.kind === "identifier") {
+      if (token.value === "true") {
+        return true;
+      }
+      if (token.value === "false") {
+        return false;
+      }
       return { kind: "identifier", name: token.value };
     }
     if (token.value === "(") {
@@ -621,7 +628,7 @@ function validateValue(
   block: AstBlock,
   customDefinitions: Map<string, AstDefinition>,
 ): void {
-  if (typeof value === "number") {
+  if (typeof value === "number" || typeof value === "boolean") {
     return;
   }
   if (typeof value === "string") {

@@ -4,7 +4,10 @@ import { dirname, resolve, sep } from "node:path";
 import { analyze } from "./lexer.js";
 import { parseDocument } from "./parser.js";
 import { executeDocument } from "./runner.js";
-import { buildIllustrationHtml } from "./illustration.js";
+import {
+  buildIllustrationHtml,
+  validateIllustrationAnswer,
+} from "./illustration.js";
 import {
   BLOCK_PROPERTIES,
   getCoreBlockNames,
@@ -127,6 +130,45 @@ function showIllustrations(
   );
   const nonce = `${Date.now()}${Math.random().toString(36).slice(2)}`;
   panel.webview.html = buildIllustrationHtml(illustrations, nonce);
+  panel.webview.onDidReceiveMessage((message: unknown) => {
+    if (
+      typeof message !== "object" ||
+      message === null ||
+      !("type" in message) ||
+      message.type !== "answer" ||
+      !("illustrationIndex" in message) ||
+      !("answers" in message)
+    ) {
+      return;
+    }
+    const index = Number(message.illustrationIndex);
+    const result = illustrations[index];
+    if (
+      result === undefined ||
+      typeof message.answers !== "object" ||
+      message.answers === null
+    ) {
+      return;
+    }
+    const answers = Object.fromEntries(
+      Object.entries(message.answers).map(([key, value]) => [
+        key,
+        String(value),
+      ]),
+    );
+    const feedback = validateIllustrationAnswer(result, answers);
+    void panel.webview.postMessage({
+      type: "feedback",
+      illustrationIndex: index,
+      ok: feedback.ok,
+      message: feedback.message,
+    });
+    if (feedback.ok) {
+      void vscode.window.showInformationMessage(feedback.message);
+    } else {
+      void vscode.window.showWarningMessage(feedback.message);
+    }
+  });
 }
 
 function registerIllustrationCommand(
