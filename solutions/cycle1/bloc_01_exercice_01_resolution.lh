@@ -12,6 +12,10 @@ Bloc(
       diviseur: 80,
     ), // DivisionEuclidienne
 
+    Afficher(
+      texte: 'Quotient = $quotient, reste = $reste',
+    ), // Afficher
+
     Verification(
       regle: quotient == quotient_attendu && reste == reste_attendu,
       message_ok: 'Exercice 01 résolu correctement',

@@ -278,6 +278,22 @@ function executeVerification(
   return { ok, message };
 }
 
+function executeAfficher(
+  block: AstBlock,
+  environment: Map<string, RuntimeValue>,
+): string {
+  const value = block.properties.get("valeur");
+  const text = block.properties.get("texte");
+  if (value === undefined && text === undefined) {
+    throw new Error("Le bloc Afficher nécessite 'valeur' ou 'texte'.");
+  }
+  const resolved =
+    value !== undefined
+      ? evaluateValue(value, environment)
+      : evaluateValue(text as AstValue, environment);
+  return String(resolved);
+}
+
 function executeControl(
   block: AstBlock,
   environment: Map<string, RuntimeValue>,
@@ -319,6 +335,8 @@ function executeArray(
         report.calculations.push(executeCalcul(value, environment));
       } else if (value.name === "Verification") {
         report.verifications.push(executeVerification(value, environment));
+      } else if (value.name === "Afficher") {
+        report.outputs.push(executeAfficher(value, environment));
       } else if (value.name === "Si" || value.name === "Repeter") {
         executeControl(value, environment, report, definitions);
       } else {
@@ -373,6 +391,8 @@ export function executeDocument(
   for (const block of blocks) {
     if (block.name === "Verification") {
       verifications.push(executeVerification(block, environment));
+    } else if (block.name === "Afficher") {
+      outputs.push(executeAfficher(block, environment));
     } else if (block.name === "Si" || block.name === "Repeter") {
       executeControl(block, environment, report, parsed.customDefinitions);
     } else if (block.name === "Verrou") {

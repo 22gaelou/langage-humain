@@ -33,6 +33,13 @@ definir Calcul(
   valeur: 0,
 } // Calcul
 
+definir Afficher(
+  valeur,
+  texte,
+) {
+  valeur: 0,
+} // Afficher
+
 definir Verification(
   regle,
   message_ok,

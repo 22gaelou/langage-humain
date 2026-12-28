@@ -182,6 +182,32 @@ test("charge un exercice importé depuis un autre fichier", () => {
   assert.equal(report.verifications[0]?.ok, false);
 });
 
+test("affiche une valeur et une chaîne interpolée", () => {
+  const text = `Bloc(
+  id: 'affichage',
+  contenu: [
+    Calcul(
+      quotient: 17,
+      reste: 65,
+    ), // Calcul
+    Afficher(
+      valeur: quotient,
+    ), // Afficher
+    Afficher(
+      texte: 'Quotient = $quotient, reste = $reste',
+    ), // Afficher
+  ],
+); // Bloc
+`;
+
+  const report = executeDocument(text);
+
+  assert.deepEqual(report.outputs, [
+    "17",
+    "Quotient = 17, reste = 65",
+  ]);
+});
+
 test("charge le cours Bloc 1 séparé de la bibliothèque", () => {
   const course = readFileSync("cours/cycle1/bloc_01.lh", "utf8");
   const cycle1 = readFileSync("stdlib/cycle1_primaire.lh", "utf8");

@@ -3,13 +3,14 @@ export const VALID_CLASSES = [
   "Bloc",
   "Definition",
   "Calcul",
+  "Afficher",
   "Verification",
   "Si",
   "Repeter",
 ] as const;
 
 export const VALID_PROPS = [
-  "id", "titre", "niveau", "matiere", "version", "blocs", "themes", "contenu", "nom", "expression",
+  "id", "titre", "niveau", "matiere", "version", "blocs", "themes", "contenu", "nom", "expression", "valeur", "texte",
   "regle", "message_ok", "message_erreur", "condition", "alors", "sinon",
   "nombre", "faire",
 ] as const;

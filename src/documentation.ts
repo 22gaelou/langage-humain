@@ -33,6 +33,13 @@ const CORE_BLOCKS: Record<string, KeywordDocumentation> = {
       "Déclare des variables numériques ou des expressions dynamiques. Les variables peuvent être utilisées par les blocs suivants.",
     kind: "block",
   },
+  Afficher: {
+    label: "Afficher",
+    detail: "Affiche une valeur ou une chaîne dans le canal Output.",
+    documentation:
+      "Utilisez `Afficher(valeur: quotient)` pour afficher une variable, ou `Afficher(texte: 'Résultat = $quotient')` pour afficher une chaîne interpolée.",
+    kind: "block",
+  },
   Verification: {
     label: "Verification",
     detail: "Assertion mathématique ou physique.",
@@ -223,6 +230,8 @@ const PROPERTY_DOCS: Record<string, string> = {
   id: "Identifiant unique du bloc.",
   titre: "Titre lisible du bloc.",
   type: "Type d'illustration, par exemple 'tableau'.",
+  valeur: "Valeur à afficher ou à calculer.",
+  texte: "Texte à afficher, avec interpolation `$variable` possible.",
   colonnes: "Liste des titres de colonnes.",
   lignes: "Liste des lignes de données.",
   niveau: "Niveau scolaire ou universitaire.",
@@ -290,6 +299,7 @@ export const BLOCK_PROPERTIES: Record<string, readonly string[]> = {
   Bloc: ["id", "titre", "niveau", "matiere", "contenu"],
   Definition: ["nom", "expression"],
   Calcul: ["nom"],
+  Afficher: ["valeur", "texte"],
   Verification: ["regle", "message_ok", "message_erreur"],
   Si: ["condition", "alors", "sinon"],
   Repeter: ["nombre", "faire"],

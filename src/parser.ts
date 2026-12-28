@@ -88,6 +88,7 @@ const PROPERTY_SCHEMA: Readonly<Record<string, ReadonlySet<string>>> = {
   ]),
   Bloc: new Set(["id", "titre", "niveau", "matiere", "contenu"]),
   Definition: new Set(["nom", "expression"]),
+  Afficher: new Set(["valeur", "texte"]),
   Verification: new Set(["regle", "message_ok", "message_erreur"]),
   Si: new Set(["condition", "alors", "sinon"]),
   Repeter: new Set(["nombre", "faire"]),
