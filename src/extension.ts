@@ -4,10 +4,12 @@ import { dirname, resolve, sep } from "node:path";
 import { analyze } from "./lexer.js";
 import { parseDocument } from "./parser.js";
 import { executeDocument } from "./runner.js";
+import { buildIllustrationHtml } from "./illustration.js";
 import {
   BLOCK_PROPERTIES,
   getCoreBlockNames,
   getCycle1BlockNames,
+  getIllustrationBlockNames,
   getKeywordDocumentation,
 } from "./documentation.js";
 
@@ -100,8 +102,30 @@ function customDefinitions(text: string): Map<string, string[]> {
         ),
       );
     }
+
   }
   return definitions;
+}
+
+function showIllustrations(
+  report: ReturnType<typeof executeDocument>,
+): void {
+  const illustrations = report.customResults.filter(
+    (result) => result.nom === "Illustration",
+  );
+  if (illustrations.length === 0) {
+    return;
+  }
+
+  const panel = vscode.window.createWebviewPanel(
+    "langageHumainIllustrations",
+    "Langage Humain - Illustrations",
+    vscode.ViewColumn.Beside,
+    {
+      enableScripts: false,
+    },
+  );
+  panel.webview.html = buildIllustrationHtml(illustrations);
 }
 
 function registerDocumentationProviders(
@@ -141,9 +165,12 @@ function registerDocumentationProviders(
           const custom = customDefinitions(text);
           const cycle1Imported =
             /importer\s+'stdlib\/cycle1_primaire\.lh'\s*;/.test(text);
+          const illustrationsImported =
+            /importer\s+'stdlib\/illustrations\.lh'\s*;/.test(text);
           const blockNames = [
             ...getCoreBlockNames(),
             ...(cycle1Imported ? getCycle1BlockNames() : []),
+            ...(illustrationsImported ? getIllustrationBlockNames() : []),
             ...custom.keys(),
           ];
           const names =
@@ -246,6 +273,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
       try {
         const report = executeDocument(document.getText(), importResolver);
+        showIllustrations(report);
         output.clear();
         output.appendLine("Langage Humain (.lh) - Résultats");
         output.appendLine("");

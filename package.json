@@ -1,8 +1,8 @@
 {
   "name": "langage-humain",
   "displayName": "Langage Humain (.lh)",
-  "description": "Langage DSL .lh avec coloration syntaxique, diagnostics et exécution des blocs Calcul.",
-  "version": "4.0.4",
+  "description": "Langage DSL .lh avec coloration, diagnostics, complétion, documentation, exécution et illustrations.",
+  "version": "4.0.5",
   "publisher": "mon-ide-science",
   "engines": {
     "vscode": "^1.85.0"
@@ -45,6 +45,14 @@
       {
         "command": "langageHumain.executer",
         "title": "Langage Humain: Exécuter"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "langageHumain.executer",
+        "key": "ctrl+alt+e",
+        "mac": "cmd+alt+e",
+        "when": "editorLangId == langage-humain"
       }
     ],
     "configurationDefaults": {

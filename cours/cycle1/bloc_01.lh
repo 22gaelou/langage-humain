@@ -1,6 +1,8 @@
 // Contenu pédagogique du Bloc 1 — Cycle 1 (CP1 — CM2).
 // Les outils calculatoires proviennent de la bibliothèque standard.
 importer 'stdlib/cycle1_primaire.lh';
+importer 'stdlib/illustrations.lh';
+importer 'config/cycle1/bloc_01_parametres.lh';
 
 definir Theme(id, titre, lecons) {
   valeur: 0,
@@ -13,6 +15,8 @@ definir Lecon(numero, titre, situation, sections) {
 definir Section(titre, points) {
   valeur: 0,
 } // Section
+
+ParametresBloc01(),
 
 Cursus(
   id: 'cycle_1_primaire',
@@ -41,11 +45,11 @@ Cursus(
               ],
             ), // Section
             RegistrePosition(
-              millions: 2,
-              milliers: 450,
-              centaines: 8,
-              dizaines: 4,
-              unites: 5,
+              millions: millions,
+              milliers: milliers,
+              centaines: centaines,
+              dizaines: dizaines,
+              unites: unites,
             ), // RegistrePosition (modifiable)
           ],
         ), // Lecon 1
@@ -71,8 +75,8 @@ Cursus(
               ],
             ), // Section
             DivisionEuclidienne(
-              dividende: 1425,
-              diviseur: 80,
+              dividende: dividende,
+              diviseur: diviseur,
             ), // DivisionEuclidienne (modifiable)
           ],
         ), // Lecon 2
@@ -97,10 +101,10 @@ Cursus(
               ],
             ), // Section
             NombreDecimal(
-              entier: 12,
-              dixiemes: 7,
-              centiemes: 5,
-              milliemes: 0,
+              entier: entier,
+              dixiemes: dixiemes,
+              centiemes: centiemes,
+              milliemes: milliemes,
             ), // NombreDecimal (modifiable)
           ],
         ), // Lecon 3
@@ -125,8 +129,8 @@ Cursus(
               ],
             ), // Section
             Fraction(
-              numerateur: 3,
-              denominateur: 4,
+              numerateur: numerateur,
+              denominateur: denominateur,
             ), // Fraction (modifiable)
           ],
         ), // Lecon 4
@@ -151,14 +155,20 @@ Cursus(
               ],
             ), // Section
             RegleDeTrois(
-              reference_a: 4,
-              valeur_a: 600,
-              cible_b: 6,
+              reference_a: reference_a,
+              valeur_a: valeur_a,
+              cible_b: cible_b,
             ), // RegleDeTrois (modifiable)
             Pourcentage(
-              montant: 25000,
-              taux_pourcent: 20,
+              montant: montant,
+              taux_pourcent: taux_pourcent,
             ), // Pourcentage (modifiable)
+            Illustration(
+              type: 'tableau',
+              titre: tableau_titre,
+              colonnes: tableau_colonnes,
+              lignes: tableau_lignes,
+            ), // Illustration (modifiable)
           ],
         ), // Lecon 5
       ],
@@ -167,7 +177,7 @@ Cursus(
     // ---------------------------------------------------------------------
     // THÈME 2 : GRANDEURS ET MESURES
     // ---------------------------------------------------------------------
-    Theme(
+    Theme( 
       id: 'theme_2',
       titre: 'Thème 2 : Grandeurs et mesures',
       lecons: [
@@ -191,10 +201,10 @@ Cursus(
                 '2. Durées : conversions (s, min, h, j), calcul d\'une durée, d\'un instant de début ou de fin.',
               ],
             ), // Section
-            ConversionLongueur(valeur_metres: 1500),
-            ConversionMasse(valeur_grammes: 2500),
-            ConversionCapacite(valeur_litres: 5),
-            Duree(heures: 1, minutes: 30, secondes: 0),
+            ConversionLongueur(valeur_metres: valeur_metres),
+            ConversionMasse(valeur_grammes: valeur_grammes),
+            ConversionCapacite(valeur_litres: valeur_litres),
+            Duree(heures: heures, minutes: minutes, secondes: secondes),
           ],
         ), // Lecon 6
       ],
@@ -248,9 +258,9 @@ Cursus(
                 '2. Aire : distinction surface/contour, unités d\'aire (cm^2, dm^2, m^2, mesures agraires au cycle 3), formules de base.',
               ],
             ), // Section
-            Rectangle(longueur: 12, largeur: 8),
-            Carre(cote: 6),
-            Cercle(rayon: 5),
+            Rectangle(longueur: longueur_rectangle, largeur: largeur_rectangle),
+            Carre(cote: cote_carre),
+            Cercle(rayon: rayon_cercle),
           ],
         ), // Lecon 8
 
@@ -273,8 +283,12 @@ Cursus(
                 '2. Formule de référence : volume du pavé droit et du cube, lien avec les capacités (dm^3 <-> L).',
               ],
             ), // Section
-            PaveDroit(longueur: 5, largeur: 3, hauteur: 4),
-            Cube(arete: 3),
+            PaveDroit(
+              longueur: longueur_pave,
+              largeur: largeur_pave,
+              hauteur: hauteur_pave,
+            ),
+            Cube(arete: arete_cube),
           ],
         ), // Lecon 9
       ],

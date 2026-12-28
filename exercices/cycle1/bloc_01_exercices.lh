@@ -21,7 +21,7 @@ definir Exercice_02() {
   centaines: 8,
   dizaines: 4,
   unites: 5,
-  valeur_attendue: 2450845,
+  valeur_attendue: 2450845, 
 } // Exercice_02
 
 // Exercice 3 — Pourcentage

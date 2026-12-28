@@ -14,7 +14,7 @@ export interface CalculationResult {
 
 export interface CustomResult {
   nom: string;
-  variables: Record<string, number | string | boolean | UnitValue>;
+  variables: Record<string, RuntimeValue>;
 }
 
 export interface VerificationResult {
@@ -34,7 +34,13 @@ export interface UnitValue {
   unit: string;
 }
 
-type RuntimeValue = number | string | boolean | UnitValue | RuntimeValue[] | null;
+export type RuntimeValue =
+  | number
+  | string
+  | boolean
+  | UnitValue
+  | RuntimeValue[]
+  | null;
 
 function isUnit(value: RuntimeValue): value is UnitValue {
   return (
@@ -232,14 +238,15 @@ function executeCustom(
     local.set(name, value);
   }
 
-  const variables: Record<string, number | string | boolean | UnitValue> = {};
+  const variables: Record<string, RuntimeValue> = {};
   for (const [name, value] of definition.properties) {
     const resolved = evaluateValue(value, local);
     if (
       typeof resolved !== "number" &&
       typeof resolved !== "string" &&
       typeof resolved !== "boolean" &&
-      !isUnit(resolved)
+      !isUnit(resolved) &&
+      !Array.isArray(resolved)
     ) {
       throw new Error(`La sortie '${name}' du bloc '${block.name}' est invalide.`);
     }

@@ -185,10 +185,26 @@ test("charge un exercice importé depuis un autre fichier", () => {
 test("charge le cours Bloc 1 séparé de la bibliothèque", () => {
   const course = readFileSync("cours/cycle1/bloc_01.lh", "utf8");
   const cycle1 = readFileSync("stdlib/cycle1_primaire.lh", "utf8");
+  const illustrations = readFileSync("stdlib/illustrations.lh", "utf8");
+  const parameters = readFileSync(
+    "config/cycle1/bloc_01_parametres.lh",
+    "utf8",
+  );
 
   const report = executeDocument(
     course,
-    (path) => path === "stdlib/cycle1_primaire.lh" ? cycle1 : undefined,
+    (path) => {
+      if (path === "stdlib/cycle1_primaire.lh") {
+        return cycle1;
+      }
+      if (path === "stdlib/illustrations.lh") {
+        return illustrations;
+      }
+      if (path === "config/cycle1/bloc_01_parametres.lh") {
+        return parameters;
+      }
+      return undefined;
+    },
   );
 
   assert.ok(report.customResults.some((result) => result.nom === "Theme"));
@@ -198,5 +214,8 @@ test("charge le cours Bloc 1 séparé de la bibliothèque", () => {
     report.customResults.some(
       (result) => result.nom === "DivisionEuclidienne",
     ),
+  );
+  assert.ok(
+    report.customResults.some((result) => result.nom === "Illustration"),
   );
 });

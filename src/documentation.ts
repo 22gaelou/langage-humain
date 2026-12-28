@@ -209,9 +209,22 @@ const KEYWORD_DOCS: Record<string, KeywordDocumentation> = {
   },
 };
 
+const ILLUSTRATION_BLOCKS: Record<string, KeywordDocumentation> = {
+  Illustration: {
+    label: "Illustration",
+    detail: "Affiche une illustration pédagogique réutilisable.",
+    documentation:
+      "Utilisez `type: 'tableau'`, `titre`, `colonnes` et `lignes` pour afficher un tableau dans le panneau Illustrations.",
+    kind: "block",
+  },
+};
+
 const PROPERTY_DOCS: Record<string, string> = {
   id: "Identifiant unique du bloc.",
   titre: "Titre lisible du bloc.",
+  type: "Type d'illustration, par exemple 'tableau'.",
+  colonnes: "Liste des titres de colonnes.",
+  lignes: "Liste des lignes de données.",
   niveau: "Niveau scolaire ou universitaire.",
   matiere: "Matière concernée.",
   version: "Version de la bibliothèque ou du cursus.",
@@ -308,6 +321,7 @@ export const BLOCK_PROPERTIES: Record<string, readonly string[]> = {
   Theme: ["id", "titre", "lecons"],
   Lecon: ["numero", "titre", "situation", "sections"],
   Section: ["titre", "points"],
+  Illustration: ["type", "titre", "colonnes", "lignes"],
 };
 
 export function getKeywordDocumentation(
@@ -316,6 +330,10 @@ export function getKeywordDocumentation(
   const block = CORE_BLOCKS[word] ?? CYCLE1_BLOCKS[word];
   if (block !== undefined) {
     return block;
+  }
+  const illustration = ILLUSTRATION_BLOCKS[word];
+  if (illustration !== undefined) {
+    return illustration;
   }
   const keyword = KEYWORD_DOCS[word];
   if (keyword !== undefined) {
@@ -339,4 +357,8 @@ export function getCoreBlockNames(): string[] {
 
 export function getCycle1BlockNames(): string[] {
   return Object.keys(CYCLE1_BLOCKS);
+}
+
+export function getIllustrationBlockNames(): string[] {
+  return Object.keys(ILLUSTRATION_BLOCKS);
 }

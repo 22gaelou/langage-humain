@@ -1,0 +1,13 @@
+// Bibliothèque réutilisable d'illustrations pédagogiques.
+
+definir Illustration(
+  type,
+  titre,
+  colonnes,
+  lignes,
+) {
+  type: type,
+  titre: titre,
+  colonnes: colonnes,
+  lignes: lignes,
+} // Illustration
