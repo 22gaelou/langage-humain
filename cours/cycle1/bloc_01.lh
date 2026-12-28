@@ -169,6 +169,30 @@ Cursus(
               colonnes: tableau_colonnes,
               lignes: tableau_lignes,
             ), // Illustration (modifiable)
+            Illustration(
+              type: 'fraction',
+              titre: 'Fraction 3/4',
+              numerateur: fraction_numerateur,
+              denominateur: fraction_denominateur,
+            ), // Illustration fraction
+            Illustration(
+              type: 'droite_numerique',
+              titre: 'Repérage sur une droite',
+              minimum: droite_minimum,
+              maximum: droite_maximum,
+              valeur: droite_valeur,
+            ), // Illustration droite
+            Illustration(
+              type: 'rectangle',
+              titre: 'Rectangle',
+              largeur: rectangle_largeur,
+              hauteur: rectangle_hauteur,
+            ), // Illustration rectangle
+            Illustration(
+              type: 'cercle',
+              titre: 'Cercle',
+              rayon: cercle_rayon,
+            ), // Illustration cercle
           ],
         ), // Lecon 5
       ],

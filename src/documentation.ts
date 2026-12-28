@@ -221,7 +221,7 @@ const ILLUSTRATION_BLOCKS: Record<string, KeywordDocumentation> = {
     label: "Illustration",
     detail: "Affiche une illustration pédagogique réutilisable.",
     documentation:
-      "Utilisez `type: 'tableau'`, `titre`, `colonnes` et `lignes` pour afficher un tableau dans le panneau Illustrations.",
+      "Types disponibles : `tableau`, `fraction`, `droite_numerique`, `rectangle` et `cercle`. Utilisez les propriétés adaptées au type.",
     kind: "block",
   },
 };
@@ -234,6 +234,8 @@ const PROPERTY_DOCS: Record<string, string> = {
   texte: "Texte à afficher, avec interpolation `$variable` possible.",
   colonnes: "Liste des titres de colonnes.",
   lignes: "Liste des lignes de données.",
+  minimum: "Borne minimale d'une droite numérique.",
+  maximum: "Borne maximale d'une droite numérique.",
   niveau: "Niveau scolaire ou universitaire.",
   matiere: "Matière concernée.",
   version: "Version de la bibliothèque ou du cursus.",
@@ -285,7 +287,7 @@ const PROPERTY_DOCS: Record<string, string> = {
   cote: "Longueur du côté d'un carré.",
   rayon: "Rayon d'un cercle.",
   pi: "Valeur approximative de pi.",
-  hauteur: "Hauteur d'un solide.",
+  hauteur: "Hauteur d'une figure ou d'un solide.",
   arete: "Longueur de l'arête d'un cube.",
   lecons: "Liste des leçons du thème.",
   numero: "Numéro d'ordre.",
@@ -331,7 +333,20 @@ export const BLOCK_PROPERTIES: Record<string, readonly string[]> = {
   Theme: ["id", "titre", "lecons"],
   Lecon: ["numero", "titre", "situation", "sections"],
   Section: ["titre", "points"],
-  Illustration: ["type", "titre", "colonnes", "lignes"],
+  Illustration: [
+    "type",
+    "titre",
+    "colonnes",
+    "lignes",
+    "numerateur",
+    "denominateur",
+    "minimum",
+    "maximum",
+    "valeur",
+    "largeur",
+    "hauteur",
+    "rayon",
+  ],
 };
 
 export function getKeywordDocumentation(

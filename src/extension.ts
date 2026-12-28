@@ -122,10 +122,37 @@ function showIllustrations(
     "Langage Humain - Illustrations",
     vscode.ViewColumn.Beside,
     {
-      enableScripts: false,
+      enableScripts: true,
     },
   );
-  panel.webview.html = buildIllustrationHtml(illustrations);
+  const nonce = `${Date.now()}${Math.random().toString(36).slice(2)}`;
+  panel.webview.html = buildIllustrationHtml(illustrations, nonce);
+}
+
+function registerIllustrationCommand(
+  context: vscode.ExtensionContext,
+): void {
+  context.subscriptions.push(
+    vscode.commands.registerCommand("langageHumain.illustrations", async () => {
+      const editor = vscode.window.activeTextEditor;
+      if (!editor || editor.document.languageId !== LANGUAGE_ID) {
+        await vscode.window.showWarningMessage(
+          "Ouvrez un fichier .lh avant d'afficher les illustrations.",
+        );
+        return;
+      }
+
+      const resolver = createImportResolver(editor.document, context);
+      try {
+        const report = executeDocument(editor.document.getText(), resolver);
+        showIllustrations(report);
+      } catch (error) {
+        const message =
+          error instanceof Error ? error.message : "Erreur d'illustration inconnue.";
+        await vscode.window.showErrorMessage(message);
+      }
+    }),
+  );
 }
 
 function registerDocumentationProviders(
@@ -218,6 +245,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
   context.subscriptions.push(diagnostics, output);
   registerDocumentationProviders(context);
+  registerIllustrationCommand(context);
 
   context.subscriptions.push(
     vscode.workspace.onDidOpenTextDocument((document) =>

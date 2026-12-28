@@ -1,13 +1,29 @@
 // Bibliothèque réutilisable d'illustrations pédagogiques.
 
 definir Illustration(
-  type,
-  titre,
-  colonnes,
-  lignes,
+  type: 'tableau',
+  titre: '',
+  colonnes: [],
+  lignes: [],
+  numerateur: 1,
+  denominateur: 1,
+  minimum: 0,
+  maximum: 10,
+  valeur: 0,
+  largeur: 1,
+  hauteur: 1,
+  rayon: 1,
 ) {
   type: type,
   titre: titre,
   colonnes: colonnes,
   lignes: lignes,
+  numerateur: numerateur,
+  denominateur: denominateur,
+  minimum: minimum,
+  maximum: maximum,
+  valeur: valeur,
+  largeur: largeur,
+  hauteur: hauteur,
+  rayon: rayon,
 } // Illustration

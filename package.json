@@ -2,7 +2,7 @@
   "name": "langage-humain",
   "displayName": "Langage Humain (.lh)",
   "description": "Langage DSL .lh avec coloration, diagnostics, complétion, documentation, exécution et illustrations.",
-  "version": "4.0.6",
+  "version": "4.0.7",
   "publisher": "mon-ide-science",
   "engines": {
     "vscode": "^1.85.0"
@@ -45,6 +45,10 @@
       {
         "command": "langageHumain.executer",
         "title": "Langage Humain: Exécuter"
+      },
+      {
+        "command": "langageHumain.illustrations",
+        "title": "Langage Humain: Afficher les illustrations"
       }
     ],
     "keybindings": [
@@ -52,6 +56,12 @@
         "command": "langageHumain.executer",
         "key": "ctrl+alt+e",
         "mac": "cmd+alt+e",
+        "when": "editorLangId == langage-humain"
+      },
+      {
+        "command": "langageHumain.illustrations",
+        "key": "ctrl+alt+i",
+        "mac": "cmd+alt+i",
         "when": "editorLangId == langage-humain"
       }
     ],
